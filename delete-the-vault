@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+import os
+import sys
+import shutil
+import subprocess
+
+
+def main():
+
+    vaultPWDir = '/root/ansible'
+    vaultPWFileName = vaultPWDir + '/' + 'vault_passphrase'
+    vaultPWFileNameEnc = vaultPWFileName + '.gpg'
+
+    subprocess.run(['pkill', 'gpg-agent'],)
+
+    for vaultPWFile in [ vaultPWFileName, vaultPWFileNameEnc ]:
+        if os.path.isfile(vaultPWFile):
+            subprocess.run([
+                      'shred', 
+                      vaultPWFile,
+                      ],
+                      stderr = subprocess.DEVNULL,
+                      )
+            os.remove(vaultPWFile)
+    deleteDirContent('/root/.gnupg')
+
+
+def deleteDirContent(dir):
+    for root, dirs, files in os.walk(dir):
+        for f in files:
+            if os.path.isfile(os.path.join(root, f)):
+                os.remove(os.path.join(root, f))
+        for d in dirs:
+            shutil.rmtree(os.path.join(root, d))
+
+
+if __name__ == '__main__':
+    sys.exit(main())

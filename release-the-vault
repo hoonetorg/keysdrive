@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+import sys
+import subprocess
+
+def main():
+    subprocess.run(['pkill', 'gpg-agent'],)
+    subprocess.run(['gpg-connect-agent', ], input = 'UPDATESTARTUPTTY', encoding='ascii')
+
+if __name__ == '__main__':
+    sys.exit(main())
