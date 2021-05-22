@@ -68,7 +68,6 @@ def main():
     os.makedirs(os.environ['KEYSDRIVE_WORK_DIR'] + '/gnupg', mode=0o700, exist_ok=True)
     log.debug('KEYSDRIVE_WORK_DIR "{}"'.format(os.environ.get('KEYSDRIVE_WORK_DIR')))
 
-                    #'--security-opt', 'seccomp=unconfined',
     subprocess.run(['podman', 'run',
                     '--rm',
                     '--privileged',
