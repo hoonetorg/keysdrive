@@ -13,7 +13,7 @@ RUN apt-get -q -y update \
 FROM keysdrive-base
 
 COPY ansible.cfg /etc/ansible/
-COPY create-the-vault open-the-vault release-the-vault delete-the-vault createKeysdrive /usr/local/bin
+COPY create-the-vault open-the-vault release-the-vault delete-the-vault createKeysdrive /usr/local/bin/
 RUN mkdir -p /root/.gnupg && chmod 0700 /root/.gnupg && chmod 0755 /usr/local/bin/*
 
 VOLUME /cfg 
