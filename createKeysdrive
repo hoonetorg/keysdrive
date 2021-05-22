@@ -211,7 +211,7 @@ def main():
     log.debug('size {}'.format(size))
     log.debug('labelFS {}'.format(labelFS))
 
-    for instanceIDDir in os.scandir(cfgDir):
+    for instanceIDDir in os.scandir(os.path.join(cfgDir,'instances')):
         instanceCfgDir = os.path.join(cfgDir,instanceIDDir) 
         instanceID = instanceIDDir.name
 
