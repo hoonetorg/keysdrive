@@ -58,7 +58,13 @@ ver-major:
 
 
 .PHONY: gitpush
-gitpush: ver
+gitpush:
+	git tag $(VERSION)
+	git push
+	git push --tags
+
+.PHONY: gitpushver
+gitpushver: ver
 	git add VERSION
 	git commit -m "version $(NEXT_VERSION_MICRO)" VERSION
 	git tag $(NEXT_VERSION_MICRO)
