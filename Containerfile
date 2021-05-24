@@ -1,4 +1,4 @@
-FROM docker.io/library/debian:bullseye-slim AS keysdrive-base
+FROM quay.io/hoocloud/debian:bullseye-slim AS keysdrive-base
 
 MAINTAINER Holger Fischer <holger.fischer@hoonet.org>
 
